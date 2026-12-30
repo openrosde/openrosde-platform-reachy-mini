@@ -159,4 +159,4 @@ Set its parameter `motion` to another name that `/skill/list_motions` gives to p
 
 - `ci/check-in-container.bash` runs `ci/check-simulated-robot.bash` in a container with no network, which starts the robot in MuJoCo without a window, then on simulated motors.
 - `ci/check-simulated-robot.py` checks the topics, the skills, the targets, an unknown motion, a cancel, and the example behavior in each.
-- The workflow `test-with-openrosde.yml` also builds the workspace, checks the robot model through `rosbridge`, and loads every launch entry point of the panes with `ros2 launch --show-args`.
+- The workflow `test-with-openrosde.yml` also builds the workspace, checks the robot model through `rosbridge`, and resolves every launch entry point of the panes, with the files that it includes and the programs that it runs.

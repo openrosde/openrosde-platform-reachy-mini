@@ -39,7 +39,7 @@ Two layouts run the same driver as a real robot, `reachy_mini_driver_cpp`, and n
 | `default-mujoco`     | MuJoCo moves the model of Pollen Robotics, with its masses and the limits of its motors |
 | `default-simulation` | The driver keeps nine motors in memory, which reach every goal at once, without physics |
 
-Open the `tmux` session in MuJoCo, whose panes start the bringup and RViz, each after a key press:
+Open the `tmux` session in MuJoCo, whose panes start the bringup and RViz, each after you press `l`:
 
 ```shell
 bash ./RUN-TMUX-SESSION.bash "${USER}" default-mujoco

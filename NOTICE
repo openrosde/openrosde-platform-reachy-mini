@@ -1,0 +1,14 @@
+OpenRoSDE Platform Reachy Mini (openrosde-platform-reachy-mini)
+Copyright 2026 Coarobo GK
+
+This product includes software developed by Coarobo GK (https://coarobo.com/), licensed under the Apache License, Version 2.0, whose text is the file LICENSE.
+
+Third-party software
+
+The image `reachy-mini-ros2-devel`, built from `docker/reachy-mini-ros2-devel/Dockerfile`, installs the packages `socialminds-ros-lyrical-*` of the SocialMinds Lab, IIIA-CSIC, from https://socialminds.doc.iiia.csic.es/apt, licensed under the Apache License, Version 2.0, among them the driver `reachy_mini_driver_cpp`, the robot model `reachy_mini_description`, and `reachy_mini_expressions_data`, which redistributes the recorded motions and the sounds of Pollen Robotics under the same license.
+
+The image installs the MuJoCo model of the robot from the Python package `reachy_mini` 1.16.0 of Pollen Robotics, from https://github.com/pollen-robotics/reachy_mini, licensed under the Apache License, Version 2.0, whose text the image keeps in `/opt/mujoco/reachy_mini/LICENSE`.
+
+The image installs MuJoCo 4.2.0 of Google DeepMind, from https://github.com/google-deepmind/mujoco, licensed under the Apache License, Version 2.0.
+
+Reachy Mini is a product of Pollen Robotics, which neither endorses nor maintains this repository, and neither does the SocialMinds Lab.

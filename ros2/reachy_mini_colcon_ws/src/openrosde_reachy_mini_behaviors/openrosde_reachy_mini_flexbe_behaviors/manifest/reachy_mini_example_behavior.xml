@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="Reachy Mini Example Behavior">
+
+	<executable package_path="openrosde_reachy_mini_flexbe_behaviors.reachy_mini_example_behavior_sm" class="ReachyMiniExampleBehaviorSM" />
+	<tagstring>demo</tagstring>
+	<author>Lotfi El Hafi</author>
+	<date>Wed Dec 30 2026</date>
+	<description>Example of a FlexBE behavior for a Reachy Mini robot. The robot wakes up, plays a recorded motion, and goes back to sleep.</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+	<params>
+
+		<param type="text" name="motion" default="cheerful1" label="motion" hint="Name of a recorded motion, as the service '/skill/list_motions' gives it">
+		</param>
+
+	</params>
+
+
+</behavior>

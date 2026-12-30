@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<launch>
+
+  <!-- https://github.com/socialminds-ai/reachy-mini-ros2 -->
+  <!-- Upstream default: $(find-pkg-share reachy_mini_description)/launch/description.launch.py -->
+
+  <!-- Display RViz with the layout of upstream, and stop the launch file when it closes. -->
+  <node pkg="rviz2" exec="rviz2" name="rviz" on_exit="shutdown" args="-d $(find-pkg-share reachy_mini_description)/rviz/reachy_mini.rviz" />
+
+  <!-- Maximize the RViz window after it opens. -->
+  <executable cmd="$(find-pkg-prefix openrosde_launch)/lib/openrosde_launch/maximize-app-window.bash RViz" />
+
+</launch>

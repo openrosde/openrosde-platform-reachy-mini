@@ -1,0 +1,4 @@
+# Launch files of simulations that a script of 'ci/' may start with 'roslaunch' or 'ros2 launch', which 'ci/check-no-motion.bash' of the core reads, one file name per line.
+# 'ci/check-simulated-robot.bash' starts the driver of the Reachy Mini on simulated motors, in a container without network, and neither launch file opens a serial port.
+reachy_mini_bringup_default_mujoco.launch.xml
+reachy_mini_bringup_default_simulation.launch.xml

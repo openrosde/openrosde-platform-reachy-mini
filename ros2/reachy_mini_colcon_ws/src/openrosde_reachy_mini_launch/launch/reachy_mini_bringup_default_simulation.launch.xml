@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<launch>
+
+  <!-- https://github.com/socialminds-ai/reachy-mini-ros2 -->
+  <!-- Upstream default: $(find-pkg-share reachy_mini_driver_cpp)/launch/driver.launch.py -->
+
+  <!-- OpenRoSDE-specific: the driver keeps nine simulated motors by itself, which reach every goal at once, without physics. -->
+  <!-- No serial port opens, so this launch file never reaches a real robot. -->
+
+  <!-- Start the driver of the robot on this bus alone, whatever the settings say, and stop the launch file when it ends. -->
+  <!-- The robot stays asleep until a skill wakes it up, and 'awake_parameter' is empty since no other node says when it is awake. -->
+  <node pkg="reachy_mini_driver_cpp" exec="driver_node" name="reachy_mini_driver" output="screen" on_exit="shutdown">
+    <param name="serial_port" value="fake" />
+    <param name="awake_parameter" value="''" />
+  </node>
+
+  <!-- Publish the robot model and its transforms. -->
+  <include file="$(find-pkg-share reachy_mini_description)/launch/description.launch.py" />
+
+</launch>

@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://openrosde.org/">
-    <img src="https://raw.githubusercontent.com/openrosde/.github/main/profile/assets/openrosde-logo.svg" alt="OpenRoSDE logo" width="96" height="96">
+    <img src="https://raw.githubusercontent.com/openrosde/.github/main/profile/assets/robots/reachy-mini.svg" alt="Silhouette of the Reachy Mini" width="192" height="192">
   </a>
 </p>
 

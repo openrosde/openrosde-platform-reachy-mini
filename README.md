@@ -55,15 +55,20 @@ The layout `default-realworld` reaches a Reachy Mini Wireless over the network, 
     bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2
     ```
 
-4. Build the Docker images, then run the container and build the colcon workspaces:
+4. Build the Docker images, then run the container:
 
     ```shell
     bash ./BUILD-DOCKER-IMAGE.bash
     bash ./RUN-DOCKER-CONTAINER.bash
+    ```
+
+5. Inside the container, build the colcon workspaces:
+
+    ```shell
     openrosde-initialize-new-container
     ```
 
-5. Exit the container (`Ctrl+d`) and open the `tmux` session of the simulated robot:
+6. Exit the container (`Ctrl+d`) and open the `tmux` session of the simulated robot:
 
     ```shell
     bash ./RUN-TMUX-SESSION.bash

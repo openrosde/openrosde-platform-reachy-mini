@@ -18,7 +18,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
 
 > [!WARNING]
-> This platform runs in simulation alone, and has not run with a real Reachy Mini yet.
+> This platform has only run in simulation, and never with a real Reachy Mini yet.
 
 ## 🤖 Robot Platform
 
@@ -27,7 +27,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 | `reachy-mini-ros2` | [Pollen Robotics Reachy Mini](https://github.com/pollen-robotics/reachy_mini) | ROS 2 Lyrical | [docs/robot-platforms/reachy-mini-ros2.md](docs/robot-platforms/reachy-mini-ros2.md) |
 
 The layout `default-mujoco` simulates the robot in MuJoCo, and `default-simulation` runs its driver on simulated motors without physics.
-No layout reaches a real robot yet.
+The layout `default-realworld` reaches a Reachy Mini Wireless over the network, and has never run with a real one.
 
 ## 🚀 Quick Start
 
@@ -77,6 +77,7 @@ Update the platform with `git -C extensions/openrosde-platform-reachy-mini pull`
 | `env/reachy-mini-ros2.env`                  | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2` copies to `.env.custom` of the core.                  |
 | `docker/reachy-mini-ros2-devel/Dockerfile`  | Platform image `reachy-mini-ros2-devel`, built on the image `openrosde-base-ros2` of the core.                                                  |
 | `ros2/reachy_mini_colcon_ws/`               | Colcon workspace with `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors`.                    |
+| `scripts/reachy-mini-ros2/`                 | Script that starts the driver on a real Reachy Mini Wireless by SSH, which `bash ./BRINGUP-ROS-ROBOT.bash` runs.                                |
 | `tmux/reachy-mini-ros2.panes`               | Panes of the `tmux` sessions of the platform.                                                                                                   |
 | `ci/check-in-container.bash`                | Check of the driver and of the example behavior in both simulations, through `ci/check-simulated-robot.bash` and `ci/check-simulated-robot.py`. |
 | `ci/allowed-simulation-launches.txt`        | Launch files of the simulations that the check may start, which the CI of the core reads.                                                       |
@@ -104,6 +105,7 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 `.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
+- It checks out the core on `dev`, then the commit under test into `extensions/`, so that a pull request from a fork is tested too.
 - It builds the image of the platform on the base image of the core for ROS 2, then builds the colcon workspace in it.
 - It checks every launch entry point of the panes and the robot model.
 - It runs `ci/check-in-container.bash` in a container with no network, which starts the robot in MuJoCo, then on simulated motors, and checks the topics, the skills, a cancel, and the example behavior in each.

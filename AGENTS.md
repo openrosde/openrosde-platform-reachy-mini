@@ -7,7 +7,7 @@ Instructions for AI agents and people working on this repository, the platform o
 This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-reachy-mini/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2` selects it.
 It holds the robot as sold, with its public drivers, on ROS 2 as `reachy-mini-ros2`, and nothing else.
 
-- `env/`, `docker/`, and `tmux/`: The files of the platform, named `reachy-mini-ros2`.
+- `env/`, `docker/`, `scripts/`, and `tmux/`: The files of the platform, named `reachy-mini-ros2`.
 - `ros2/reachy_mini_colcon_ws/src/`: The packages `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors`.
 - `docs/robot-platforms/`: The guide of the platform.
 - `ci/`: The check of the driver and of the example behavior in both simulations.
@@ -64,8 +64,8 @@ Another section of this file can add to these rules or name an exception, and th
 ### Real Robots
 
 - Never publish a topic, call a service or an action, or start a node or a launch file that can move a real robot or its gripper, unless a person is with the robot and has asked for it.
-- Never run a script or open a layout that reaches the computer of a real robot or starts its drivers, such as `BRINGUP-ROS-ROBOT.bash`, `RESTART-CHRONY-SERVICE.bash`, or a `default-realworld` layout, unless a person is with the robot and has asked for it.
-- Check a change in Gazebo first, and leave the test on the real robot to a person standing by it.
+- Never run a script or open a layout that reaches the computer of a real robot or starts its drivers, such as `BRINGUP-ROS-ROBOT.bash` or `openrosde bringup`, `RESTART-CHRONY-SERVICE.bash` or `openrosde restart-chrony`, or a `default-realworld` layout, unless a person is with the robot and has asked for it.
+- Check a change in simulation first, and leave the test on the real robot to a person standing by it.
 
 ### Working Rules
 
@@ -96,7 +96,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 ## Safety Rules
 
-- Never give the driver the serial port of a real Reachy Mini, unless a person is with the robot and has asked for it, since the driver turns the motors on and moves the robot as soon as it starts.
+- Never give the driver the serial port of a real Reachy Mini, nor run `scripts/reachy-mini-ros2/bringup-ros-robot.bash`, unless a person is with the robot and has asked for it, since the driver turns the motors on and moves the robot as soon as it starts.
 - Start no launch file from a script of `ci/`, unless it is a simulation that `ci/allowed-simulation-launches.txt` names.
 - Add no setup, serial number, network address, or product binding of a company, since these live in a private extension of that company.
 - Record any new third-party software in `NOTICE`, and keep this repository under the Apache License 2.0.
@@ -106,4 +106,4 @@ Another section of this file can add to these rules or name an exception, and th
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setups that use this platform, and publishes nothing.
 - Check that no script of `ci/` can move a robot with `bash ./ci/check-no-motion.bash extensions/openrosde-platform-reachy-mini/ci`, run from the core that holds this clone in `extensions/`.
 - Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
-- The core tests the commit of this repository that its `ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
+- The core does not pin this repository in its `ci/extensions.repos` yet, so only the workflow of this repository tests it.

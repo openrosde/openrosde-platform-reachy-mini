@@ -1,8 +1,13 @@
 # Panes of the Pollen Robotics Reachy Mini platform on ROS 2 for 'RUN-TMUX-SESSION.bash', in the window 'robot' of the session.
 # Each line reads '<layouts> <window> <launch-file> [<arg:=value> ...]', where '<layouts>' is '*' or a comma-separated list such as 'default-mujoco,default-simulation'.
 # 'default-mujoco' simulates the robot in MuJoCo, and 'default-simulation' has motors that reach every goal at once, without physics, and neither opens a serial port.
+# 'default-realworld' starts no driver, since the driver of a real robot runs on the robot itself, where 'BRINGUP-ROS-ROBOT.bash' starts it.
 # The panes of the core on ROS 2, such as the rqt suite and 'rosbridge', come from 'tmux/openrosde-ros2.panes' of the core.
 
 default-mujoco      robot  reachy_mini_bringup_default_mujoco.launch.xml
+default-mujoco      robot  reachy_mini_rviz_default.launch.xml
+
 default-simulation  robot  reachy_mini_bringup_default_simulation.launch.xml
-*                   robot  reachy_mini_rviz_default.launch.xml
+default-simulation  robot  reachy_mini_rviz_default.launch.xml
+
+default-realworld   robot  reachy_mini_rviz_default.launch.xml

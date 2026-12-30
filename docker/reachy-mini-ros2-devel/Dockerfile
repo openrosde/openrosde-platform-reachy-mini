@@ -21,9 +21,10 @@ RUN echo "deb [signed-by=/etc/apt/keyrings/socialminds.asc] https://socialminds.
     "Package: socialminds-ros-lyrical-*" "Pin: origin socialminds.doc.iiia.csic.es" "Pin-Priority: 500" \
     > /etc/apt/preferences.d/socialminds
 
-# Gather the driver of the robot, its model, and its recorded motions.
+# Gather the driver of the robot, its model, its recorded motions, and the plugin that decodes the images of its camera.
 RUN apt-get update && apt-get install -y --no-install-recommends \
   python3-venv \
+  ros-lyrical-ffmpeg-image-transport \
   socialminds-ros-lyrical-reachy-mini-description \
   socialminds-ros-lyrical-reachy-mini-driver-cpp \
   && apt-get clean && rm -rf /var/lib/apt/lists/*

@@ -17,7 +17,7 @@ ros2 launch openrosde_reachy_mini_launch reachy_mini_rviz_default.launch.xml
 To start the same stack in the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-mujoco
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-mujoco
 ```
 
 ## Real Robot

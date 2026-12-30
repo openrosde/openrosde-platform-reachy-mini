@@ -15,9 +15,10 @@ The Reachy Mini is a small desktop robot with a head on six rods, a body that tu
 
 ## ⚙️ Platform Configuration
 
-Switch to the platform:
+Clone this platform into `extensions/` of the core of OpenRoSDE, then switch to the platform:
 
 ```shell
+git clone https://github.com/openrosde/openrosde-platform-reachy-mini.git extensions/openrosde-platform-reachy-mini
 bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2
 ```
 
@@ -40,7 +41,7 @@ Two layouts run the same driver as a real robot, `reachy_mini_driver_cpp`, and n
 Open the `tmux` session in MuJoCo, whose panes start the bringup and RViz, each after a key press:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-mujoco
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-mujoco
 ```
 
 The robot starts asleep, with its head down, and takes the skills and the targets below:
@@ -116,7 +117,7 @@ The Reachy Mini Lite, whose motors hang on a USB cable, has no layout yet.
 4. Keep that terminal open, and open the `tmux` session of the real robot in another one, with RViz, which also shows the images of the camera, from `/camera/image_raw/ffmpeg`:
 
     ```shell
-    bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+    bash ./RUN-TMUX-SESSION.bash "${USER}" default-realworld
     ```
 
 5. Press `Ctrl+C` in the terminal of the bringup to stop, which sends the robot to sleep and turns its motors off.
@@ -152,4 +153,4 @@ Set its parameter `motion` to another name that `/skill/list_motions` gives to p
 
 - `ci/check-in-container.bash` runs `ci/check-simulated-robot.bash` in a container with no network, which starts the robot in MuJoCo without a window, then on simulated motors.
 - `ci/check-simulated-robot.py` checks the topics, the skills, the targets, an unknown motion, a cancel, and the example behavior in each.
-- The CI of the core also builds the workspace, checks the robot model through `rosbridge`, and loads every launch entry point of the panes with `ros2 launch --show-args`.
+- The workflow `test-with-openrosde.yml` also builds the workspace, checks the robot model through `rosbridge`, and loads every launch entry point of the panes with `ros2 launch --show-args`.

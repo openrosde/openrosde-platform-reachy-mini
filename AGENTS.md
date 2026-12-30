@@ -65,7 +65,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Never publish a topic, call a service or an action, or start a node or a launch file that can move a real robot or its gripper, unless a person is with the robot and has asked for it.
 - Never run a script or open a layout that reaches the computer of a real robot or starts its drivers, such as `BRINGUP-ROS-ROBOT.bash` or `openrosde bringup`, `RESTART-CHRONY-SERVICE.bash` or `openrosde restart-chrony`, or a `default-realworld` layout, unless a person is with the robot and has asked for it.
-- Check a change in Gazebo first, and leave the test on the real robot to a person standing by it.
+- Check a change in simulation first, and leave the test on the real robot to a person standing by it.
 
 ### Working Rules
 
@@ -106,4 +106,4 @@ Another section of this file can add to these rules or name an exception, and th
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setups that use this platform, and publishes nothing.
 - Check that no script of `ci/` can move a robot with `bash ./ci/check-no-motion.bash extensions/openrosde-platform-reachy-mini/ci`, run from the core that holds this clone in `extensions/`.
 - Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
-- The core tests the commit of this repository that its `ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
+- The core does not pin this repository in its `ci/extensions.repos` yet, so only the workflow of this repository tests it.

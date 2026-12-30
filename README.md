@@ -105,6 +105,7 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 `.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
+- It checks out the core on `dev`, then the commit under test into `extensions/`, so that a pull request from a fork is tested too.
 - It builds the image of the platform on the base image of the core for ROS 2, then builds the colcon workspace in it.
 - It checks every launch entry point of the panes and the robot model.
 - It runs `ci/check-in-container.bash` in a container with no network, which starts the robot in MuJoCo, then on simulated motors, and checks the topics, the skills, a cancel, and the example behavior in each.

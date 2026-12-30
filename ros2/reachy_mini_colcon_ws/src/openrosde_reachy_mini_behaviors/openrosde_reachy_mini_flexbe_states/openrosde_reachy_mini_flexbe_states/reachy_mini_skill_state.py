@@ -34,12 +34,21 @@ class ReachyMiniSkillState(EventState):
             self._goal.name = motion
         self._skill = skill
         self._action_topic = '%s/%s' % (skills_namespace, skill)
+        self._outcome = None
         self._action_goal = ActionGoal(self._action_topic, SKILLS[skill])
 
     def on_enter(self, userdata):
+        self._outcome = None
         self._action_goal.start()
 
     def execute(self, userdata):
+        """Return the outcome of the state, which stays the same until the state starts again, so that nothing moves the robot while an operator decides about it."""
+        if self._outcome is None:
+            self._outcome = self._follow_goal()
+        return self._outcome
+
+    def _follow_goal(self):
+        """Send the skill, wait until the robot is done with it, and return the outcome then."""
         if not self._action_goal.is_sent:
             return self._send_goal()
         if self._action_goal.is_running():
@@ -48,7 +57,7 @@ class ReachyMiniSkillState(EventState):
         if self._action_goal.has_succeeded() and result.result.error_code == 0:
             return 'done'
         reason = "%s (error %d)" % (result.result.error_msg, result.result.error_code) if result else self._action_goal.get_status_string()
-        Logger.logwarn("The Reachy Mini did not do the skill '%s': %s" % (self._skill, reason))
+        Logger.logwarn("The Reachy Mini did not do the skill '%s': %s", self._skill, reason)
         return 'failed'
 
     def _send_goal(self):
@@ -58,7 +67,7 @@ class ReachyMiniSkillState(EventState):
         try:
             self._action_goal.send(self._goal)
         except Exception as error:  # pylint: disable=broad-except
-            Logger.logwarn("Could not send the skill '%s' to '%s': %s" % (self._skill, self._action_topic, error))
+            Logger.logwarn("Could not send the skill '%s' to '%s': %s", self._skill, self._action_topic, error)
             return 'failed'
         return None
 
@@ -69,7 +78,8 @@ class ReachyMiniSkillState(EventState):
         self._action_goal.cancel()
 
     def on_resume(self, userdata):
-        self.on_enter(userdata)
+        if self._outcome is None:
+            self.on_enter(userdata)
 
     def on_stop(self):
         self._action_goal.cancel()

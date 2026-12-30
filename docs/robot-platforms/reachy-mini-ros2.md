@@ -25,12 +25,12 @@ bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Image     | `reachy-mini-ros2-devel`, built from `docker/reachy-mini-ros2-devel/Dockerfile` on `openrosde-base-ros2`                                  |
 | Workspace | `ros2/reachy_mini_colcon_ws/`, with `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors` |
-| Panes     | `tmux/reachy-mini-ros2.panes`, in the layouts `default-mujoco` and `default-simulation`                                                   |
+| Panes     | `tmux/reachy-mini-ros2.panes`, in the layouts `default-mujoco`, `default-simulation`, and `default-realworld`                                                   |
 | Domain    | `OPENROSDE_ROS2_DOMAIN_ID=0`, which every machine of the session must share                                                               |
 
 ## 🧸 Simulated Robot
 
-Both layouts run the same driver as a real robot, `reachy_mini_driver_cpp`, and neither opens a serial port:
+Two layouts run the same driver as a real robot, `reachy_mini_driver_cpp`, and neither opens a serial port:
 
 | Layout               | Motors                                                                                  |
 | -------------------- | --------------------------------------------------------------------------------------- |
@@ -86,7 +86,52 @@ The driver comes from the package repository of the SocialMinds Lab, a community
 
 > [!WARNING]
 > On a real Reachy Mini, this driver turns the motors on and moves the robot as soon as it starts, so never start it on one without a person beside it.
-> Neither launch file of this platform can reach a real robot.
+> No launch file of this platform opens the serial port of a robot, and only the bringup script of the section [Real Robot](#-real-robot) starts the driver on one.
+
+## 📡 Real Robot
+
+> [!CAUTION]
+> This layout has never run with a real Reachy Mini, only with a second container that took the place of the robot.
+> Clear the space around the robot and stay beside it, since its driver turns the motors on and moves the robot as soon as it starts.
+
+The layout `default-realworld` is for the Reachy Mini Wireless, whose motors hang on the computer inside the robot, so the driver runs there, in the container `reachy-mini-ros` of the SocialMinds Lab.
+The Reachy Mini Lite, whose motors hang on a USB cable, has no layout yet.
+
+1. Set up the computer of the robot once, as section 1 of the guide of the driver describes, and keep the software of Pollen Robotics as the default at boot, its option A: [https://github.com/socialminds-ai/reachy-mini-ros2](https://github.com/socialminds-ai/reachy-mini-ros2).
+2. Set the address of the robot in `.env.custom`, as a host name such as `reachy-mini.local` or as an IP address, then run the container again:
+
+    ```shell
+    OPENROSDE_ROS_REMOTE_HOSTNAME=reachy-mini.local
+    OPENROSDE_ROBOT_HOSTNAME=reachy-mini.local
+    ```
+
+3. Bring up the robot, which asks for the password of its user `pollen`, takes the motors from the software of Pollen Robotics, and starts the driver, the robot model, and the camera:
+
+    ```shell
+    bash ./BRINGUP-ROS-ROBOT.bash <robot-hostname> #[docker-project]
+    ```
+
+    The robot lowers its head, then moves its antennas twice, which says that it is ready.
+
+4. Keep that terminal open, and open the `tmux` session of the real robot in another one, with RViz, which also shows the images of the camera, from `/camera/image_raw/ffmpeg`:
+
+    ```shell
+    bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+    ```
+
+5. Press `Ctrl+C` in the terminal of the bringup to stop, which sends the robot to sleep and turns its motors off.
+6. Give the robot back to the software of Pollen Robotics with `sudo systemctl start reachy-mini-daemon` on the robot.
+
+> [!WARNING]
+> The driver keeps running on the robot and holds its motors when the connection to the robot is lost.
+> Run the bringup again to take the robot back, then press `Ctrl+C` to send it to sleep.
+
+> [!IMPORTANT]
+> The container and the robot must run the same middleware, Fast DDS by default, in the same domain.
+> The container of the robot takes Zenoh by default, so the bringup script starts the driver with Fast DDS, and a driver that anything else started stays invisible to OpenRoSDE.
+
+The skills and the targets of the section [Robot Driver](#-robot-driver) then move the real robot, and so does the example behavior.
+The microphones, the speaker, and the taps on the head that would wake the robot up stay off.
 
 ## 📋 Launch Files Reference
 

@@ -20,6 +20,15 @@ To start the same stack in the `tmux` session of the platform:
 bash ./RUN-TMUX-SESSION.bash #[docker-project] default-mujoco
 ```
 
+## Real Robot
+
+The driver of a Reachy Mini Wireless runs on the robot itself, where the bringup script of the platform starts it, so this package only shows the robot in RViz:
+
+```shell
+bash ./BRINGUP-ROS-ROBOT.bash <robot-hostname> #[docker-project]
+ros2 launch openrosde_reachy_mini_launch reachy_mini_rviz_default.launch.xml
+```
+
 ## Launch Files
 
 | Launch File                                         | Description                                                         |

@@ -3,8 +3,9 @@
 Platform-specific documentation for the [Pollen Robotics Reachy Mini](https://pollen-robotics.com/reachy-mini/) on ROS 2 Lyrical Luth within OpenRoSDE.
 The Reachy Mini is a small desktop robot with a head on six rods, a body that turns, and two antennas, which nine motors move.
 
-> [!IMPORTANT]
-> This platform runs in simulation alone, and has not run with a real Reachy Mini yet.
+> [!WARNING]
+> This platform was only ever tested in simulation, and never on a real Reachy Mini yet.
+> Read the section [Real Robot](#-real-robot) before you start anything that reaches a real one.
 
 ## 🔗 External Resources
 
@@ -26,7 +27,7 @@ bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Image     | `reachy-mini-ros2-devel`, built from `docker/reachy-mini-ros2-devel/Dockerfile` on `openrosde-base-ros2`                                  |
 | Workspace | `ros2/reachy_mini_colcon_ws/`, with `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors` |
-| Panes     | `tmux/reachy-mini-ros2.panes`, in the layouts `default-mujoco`, `default-simulation`, and `default-realworld`                                                   |
+| Panes     | `tmux/reachy-mini-ros2.panes`, in the layouts `default-mujoco`, `default-simulation`, and `default-realworld`                             |
 | Domain    | `OPENROSDE_ROS2_DOMAIN_ID=0`, which every machine of the session must share                                                               |
 
 ## 🧸 Simulated Robot
@@ -84,6 +85,7 @@ The robot starts asleep, with its head down, and takes the skills and the target
 | `/reachy_mini_driver/target_body_yaw`  | `std_msgs/msg/Float64`                      | **Moves the robot**: angle of the body                                      |
 
 The driver comes from the package repository of the SocialMinds Lab, a community project that Pollen Robotics does not maintain.
+That repository keeps only the newest version of its packages, so the image takes the version of the day it is built, and the checks of this platform passed with the version `1.13.0`.
 
 > [!WARNING]
 > On a real Reachy Mini, this driver turns the motors on and moves the robot as soon as it starts, so never start it on one without a person beside it.
@@ -146,8 +148,12 @@ The `openrosde_reachy_mini_flexbe_behaviors` package provides an example behavio
 ros2 launch openrosde_launch flexbe_webui_default.launch.xml
 ```
 
-Start the bringup, then load the `Reachy Mini Example Behavior` behavior in the WebUI and start it.
+Start the bringup of a simulation, then load the `Reachy Mini Example Behavior` behavior in the WebUI and start it.
 Set its parameter `motion` to another name that `/skill/list_motions` gives to play another motion.
+
+> [!WARNING]
+> The behavior moves the robot, and has never run on a real Reachy Mini.
+> Beside a real one, clear the space around its head and its antennas, and stay beside it.
 
 ## 🧪 Continuous Integration
 

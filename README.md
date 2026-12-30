@@ -72,19 +72,20 @@ Update the platform with `git -C extensions/openrosde-platform-reachy-mini pull`
 
 ## 📁 Directory Structure
 
-| Path                                        | Content                                                                                                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `env/reachy-mini-ros2.env`                  | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2` copies to `.env.custom` of the core.                  |
-| `docker/reachy-mini-ros2-devel/Dockerfile`  | Platform image `reachy-mini-ros2-devel`, built on the image `openrosde-base-ros2` of the core.                                                  |
-| `ros2/reachy_mini_colcon_ws/`               | Colcon workspace with `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors`.                    |
-| `scripts/reachy-mini-ros2/`                 | Script that starts the driver on a real Reachy Mini Wireless by SSH, which `bash ./BRINGUP-ROS-ROBOT.bash` runs.                                |
-| `tmux/reachy-mini-ros2.panes`               | Panes of the `tmux` sessions of the platform.                                                                                                   |
-| `ci/check-in-container.bash`                | Check of the driver and of the example behavior in both simulations, through `ci/check-simulated-robot.bash` and `ci/check-simulated-robot.py`. |
-| `ci/allowed-simulation-launches.txt`        | Launch files of the simulations that the check may start, which the CI of the core reads.                                                       |
-| `docs/robot-platforms/reachy-mini-ros2.md`  | Documentation of the platform.                                                                                                                  |
-| `.github/workflows/test-with-openrosde.yml` | Workflow that tests this platform with the core of OpenRoSDE, as [Continuous Integration](#-continuous-integration) describes.                  |
-| `LICENSE`                                   | Text of the Apache License 2.0.                                                                                                                 |
-| `NOTICE`                                    | Notices of third-party software.                                                                                                                |
+| Path                                          | Content                                                                                                                                         |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `env/reachy-mini-ros2.env`                    | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2` copies to `.env.custom` of the core.                  |
+| `docker/docker-compose-reachy-mini-ros2.yaml` | Docker Compose overlay of the platform.                                                                                                         |
+| `docker/reachy-mini-ros2-devel/Dockerfile`    | Platform image `reachy-mini-ros2-devel`, built on the image `openrosde-base-ros2` of the core.                                                  |
+| `ros2/reachy_mini_colcon_ws/`                 | Colcon workspace with `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors`.                    |
+| `scripts/reachy-mini-ros2/`                   | Script that starts the driver on a real Reachy Mini Wireless by SSH, which `bash ./BRINGUP-ROS-ROBOT.bash` runs.                                |
+| `tmux/reachy-mini-ros2.panes`                 | Panes of the `tmux` sessions of the platform.                                                                                                   |
+| `ci/check-in-container.bash`                  | Check of the driver and of the example behavior in both simulations, through `ci/check-simulated-robot.bash` and `ci/check-simulated-robot.py`. |
+| `ci/allowed-simulation-launches.txt`          | Launch files of the simulations that the check may start, which the CI of the core reads.                                                       |
+| `docs/robot-platforms/reachy-mini-ros2.md`    | Documentation of the platform.                                                                                                                  |
+| `.github/workflows/test-with-openrosde.yml`   | Workflow that tests this platform with the core of OpenRoSDE, as [Continuous Integration](#-continuous-integration) describes.                  |
+| `LICENSE`                                     | Text of the Apache License 2.0.                                                                                                                 |
+| `NOTICE`                                      | Notices of third-party software.                                                                                                                |
 
 The layout is the one of the core, which the [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md) guide of OpenRoSDE describes.
 

@@ -18,7 +18,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
 
 > [!WARNING]
-> This platform has only run in simulation, and never with a real Reachy Mini yet.
+> **This platform is experimental: it has only run in simulation, and never with a real Reachy Mini.**
 
 ## 🤖 Robot Platform
 
@@ -31,13 +31,10 @@ The layout `default-realworld` reaches a Reachy Mini Wireless over the network, 
 
 ## 🚀 Quick Start
 
-> [!IMPORTANT]
-> The core runs this platform from its branch `feat/run-platforms-on-ros2`, until this pull request brings the branch into `dev`: https://github.com/openrosde/openrosde/pull/29
-
 1. Clone and set up the core of OpenRoSDE on the Ubuntu development machine, as its [Quick Start](https://github.com/openrosde/openrosde#-quick-start) describes:
 
     ```shell
-    git clone --branch feat/run-platforms-on-ros2 https://github.com/openrosde/openrosde.git && cd openrosde/
+    git clone https://github.com/openrosde/openrosde.git && cd openrosde/
     bash ./SETUP-DEVEL-MACHINE.bash
     ```
 

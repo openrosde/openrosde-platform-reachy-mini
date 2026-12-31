@@ -4,7 +4,7 @@ Platform-specific documentation for the [Pollen Robotics Reachy Mini](https://po
 The Reachy Mini is a small desktop robot with a head on six rods, a body that turns, and two antennas, which nine motors move.
 
 > [!WARNING]
-> This platform was only ever tested in simulation, and never on a real Reachy Mini yet.
+> **This platform is experimental: it was only tested in simulation, and never on a real Reachy Mini.**
 > Read the section [Real Robot](#-real-robot) before you start anything that reaches a real one.
 
 ## 🔗 External Resources

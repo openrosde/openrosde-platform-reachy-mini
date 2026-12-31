@@ -9,7 +9,7 @@
   <!-- No serial port opens, so this launch file never reaches a real robot. -->
 
   <!-- Open the viewer of MuJoCo, which needs a display. -->
-  <arg name="gui" default="true" />
+  <arg name="gui" default="$(eval '\'$(env DISPLAY none)\' not in (\'\', \'none\')')" description="Open the window of MuJoCo, unless the machine has no screen" />
 
   <!-- Start the simulation in the Python environment that holds MuJoCo, and stop the launch file when it ends. -->
   <node pkg="openrosde_reachy_mini_mujoco" exec="mujoco_reachy_mini.py" name="mujoco_reachy_mini" output="screen" on_exit="shutdown" launch-prefix="/opt/mujoco/.venv/bin/python">

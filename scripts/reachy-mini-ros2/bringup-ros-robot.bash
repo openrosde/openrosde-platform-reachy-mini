@@ -33,5 +33,6 @@ docker exec -it -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e ROS_AUTOMATIC_DISCOVER
 echo "The driver has stopped. Run '\''sudo systemctl start reachy-mini-daemon'\'' on the robot to give it back to the software of Pollen Robotics."
 '; then
   echo "Error: The bringup failed or lost its connection to '${OPENROSDE_ROBOT_HOSTNAME}', so the driver may still run and hold the motors. Run this script again to take it back, then press 'Ctrl+C' to send the robot to sleep."
+  echo "Once the driver has stopped, run 'sudo systemctl start reachy-mini-daemon' on the robot to give it back to the software of Pollen Robotics."
   exit 1
 fi

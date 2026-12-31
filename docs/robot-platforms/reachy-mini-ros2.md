@@ -3,8 +3,9 @@
 Platform-specific documentation for the [Pollen Robotics Reachy Mini](https://pollen-robotics.com/reachy-mini/) on ROS 2 Lyrical Luth within OpenRoSDE.
 The Reachy Mini is a small desktop robot with a head on six rods, a body that turns, and two antennas, which nine motors move.
 
-> [!IMPORTANT]
-> This platform runs in simulation alone, and has not run with a real Reachy Mini yet.
+> [!WARNING]
+> **This platform is experimental: it was only tested in simulation, and never on a real Reachy Mini.**
+> Read the section [Real Robot](#-real-robot) before you start anything that reaches a real one.
 
 ## 🔗 External Resources
 
@@ -26,7 +27,7 @@ bash ./SWITCH-ROBOT-PLATFORM.bash reachy-mini-ros2
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Image     | `reachy-mini-ros2-devel`, built from `docker/reachy-mini-ros2-devel/Dockerfile` on `openrosde-base-ros2`                                  |
 | Workspace | `ros2/reachy_mini_colcon_ws/`, with `openrosde_reachy_mini_launch`, `openrosde_reachy_mini_mujoco`, and `openrosde_reachy_mini_behaviors` |
-| Panes     | `tmux/reachy-mini-ros2.panes`, in the layouts `default-mujoco`, `default-simulation`, and `default-realworld`                                                   |
+| Panes     | `tmux/reachy-mini-ros2.panes`, in the layouts `default-mujoco`, `default-simulation`, and `default-realworld`                             |
 | Domain    | `OPENROSDE_ROS2_DOMAIN_ID=0`, which every machine of the session must share                                                               |
 
 ## 🧸 Simulated Robot
@@ -35,10 +36,14 @@ Two layouts run the same driver as a real robot, `reachy_mini_driver_cpp`, and n
 
 | Layout               | Motors                                                                                  |
 | -------------------- | --------------------------------------------------------------------------------------- |
-| `default-mujoco`     | MuJoCo moves the model of Pollen Robotics, with its masses and the limits of its motors |
+| `default-mujoco`     | MuJoCo moves the model of Pollen Robotics, with its masses and with ideal motors        |
 | `default-simulation` | The driver keeps nine motors in memory, which reach every goal at once, without physics |
 
-Open the `tmux` session in MuJoCo, whose panes start the bringup and RViz, each after a key press:
+The ideal motors of MuJoCo push with up to 20 N·m, far more than those of the robot.
+Only the body and the six rods have a limit on their angles there, while the antennas turn without an end.
+A motion that works in MuJoCo can thus still be too fast or too heavy for a real robot.
+
+Open the `tmux` session in MuJoCo, whose panes start the bringup and RViz, each after you press `l`:
 
 ```shell
 bash ./RUN-TMUX-SESSION.bash "${USER}" default-mujoco
@@ -72,18 +77,22 @@ The robot starts asleep, with its head down, and takes the skills and the target
 | Name                                   | Type                                        | Content                                                                     |
 | -------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
 | `/joint_states`                        | `sensor_msgs/msg/JointState`                | Positions of the nine motors, 50 times per second                           |
-| `/reachy_mini_driver/head_pose`        | `geometry_msgs/msg/PoseStamped`             | Pose of the head                                                            |
+| `/reachy_mini_driver/head_pose`        | `geometry_msgs/msg/PoseStamped`             | Pose of the head, counted from its rest pose                                |
 | `/tf`                                  | `tf2_msgs/msg/TFMessage`                    | Transforms of the head and of the six rods, beside those of the robot model |
 | `/skill/list_motions`                  | Service `motions_skills/srv/ListMotions`    | Names of the recorded motions                                               |
 | `/skill/wake_up`                       | Action `motions_skills/action/ReplayMotion` | **Moves the robot**: wakes it up                                            |
 | `/skill/replay_motion`                 | Action `motions_skills/action/ReplayMotion` | **Moves the robot**: plays a recorded motion                                |
 | `/skill/go_to_sleep`                   | Action `std_skills/action/Empty`            | **Moves the robot**: sends it to sleep                                      |
 | `/skill/look_at`                       | Action `interaction_skills/action/LookAt`   | **Moves the robot**: looks at a point                                       |
-| `/reachy_mini_driver/target_head_pose` | `geometry_msgs/msg/PoseStamped`             | **Moves the robot**: pose of the head                                       |
+| `/reachy_mini_driver/target_head_pose` | `geometry_msgs/msg/PoseStamped`             | **Moves the robot**: pose of the head, counted from its rest pose           |
 | `/reachy_mini_driver/target_antennas`  | `reachy_mini_msgs/msg/AntennasTarget`       | **Moves the robot**: angles of the antennas                                 |
 | `/reachy_mini_driver/target_body_yaw`  | `std_msgs/msg/Float64`                      | **Moves the robot**: angle of the body                                      |
 
+The rest pose is the one that `/skill/wake_up` ends in, with the head upright and centered, and both poses of the head count from it, in meters along the axes of `base_link`.
+The transform `head` of `/tf` counts from `base_link` itself, 0.177 m lower, so never send a pose read from `/tf` as a target of the head.
+
 The driver comes from the package repository of the SocialMinds Lab, a community project that Pollen Robotics does not maintain.
+That repository keeps only the newest version of its packages, so the image takes the version of the day it is built, and the checks of this platform passed with the version `1.13.0`.
 
 > [!WARNING]
 > On a real Reachy Mini, this driver turns the motors on and moves the robot as soon as it starts, so never start it on one without a person beside it.
@@ -112,6 +121,7 @@ The Reachy Mini Lite, whose motors hang on a USB cable, has no layout yet.
     bash ./BRINGUP-ROS-ROBOT.bash <robot-hostname> #[docker-project]
     ```
 
+    The script connects to the robot that `OPENROSDE_ROBOT_HOSTNAME` names, whatever `<robot-hostname>` says, so check the address that it prints before you type the password.
     The robot lowers its head, then moves its antennas twice, which says that it is ready.
 
 4. Keep that terminal open, and open the `tmux` session of the real robot in another one, with RViz, which also shows the images of the camera, from `/camera/image_raw/ffmpeg`:
@@ -146,11 +156,15 @@ The `openrosde_reachy_mini_flexbe_behaviors` package provides an example behavio
 ros2 launch openrosde_launch flexbe_webui_default.launch.xml
 ```
 
-Start the bringup, then load the `Reachy Mini Example Behavior` behavior in the WebUI and start it.
+Start the bringup of a simulation, then load the `Reachy Mini Example Behavior` behavior in the WebUI and start it.
 Set its parameter `motion` to another name that `/skill/list_motions` gives to play another motion.
+
+> [!WARNING]
+> The behavior moves the robot, and has never run on a real Reachy Mini.
+> Beside a real one, clear the space around its head and its antennas, and stay beside it.
 
 ## 🧪 Continuous Integration
 
 - `ci/check-in-container.bash` runs `ci/check-simulated-robot.bash` in a container with no network, which starts the robot in MuJoCo without a window, then on simulated motors.
 - `ci/check-simulated-robot.py` checks the topics, the skills, the targets, an unknown motion, a cancel, and the example behavior in each.
-- The workflow `test-with-openrosde.yml` also builds the workspace, checks the robot model through `rosbridge`, and loads every launch entry point of the panes with `ros2 launch --show-args`.
+- The workflow `test-with-openrosde.yml` also builds the workspace, checks the robot model through `rosbridge`, and resolves every launch entry point of the panes, with the files that it includes and the programs that it runs.

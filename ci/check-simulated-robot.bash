@@ -50,16 +50,16 @@ function openrosde-reachy-mini-stop-started-processes () {
   OPENROSDE_REACHY_MINI_STARTED_PIDS=()
 }
 
-# Print the end of the logs when the check failed, once everything has stopped.
+# Print the end of the logs when the check failed, before the shutdown fills them, then stop everything.
 function openrosde-reachy-mini-end-check () {
   local OPENROSDE_REACHY_MINI_CHECK_EXIT_CODE=$?
-  openrosde-reachy-mini-stop-started-processes
   if [ "${OPENROSDE_REACHY_MINI_CHECK_EXIT_CODE}" -ne 0 ]; then
     echo "End of the log of the bringup:"
     tail -n 60 "${OPENROSDE_REACHY_MINI_LAUNCH_LOG_FILE}"
     echo "End of the log of the behavior:"
     tail -n 60 "${OPENROSDE_REACHY_MINI_BEHAVIOR_LOG_FILE}"
   fi
+  openrosde-reachy-mini-stop-started-processes
   rm -f "${OPENROSDE_REACHY_MINI_LAUNCH_LOG_FILE}" "${OPENROSDE_REACHY_MINI_BEHAVIOR_LOG_FILE}"
   exit "${OPENROSDE_REACHY_MINI_CHECK_EXIT_CODE}"
 }

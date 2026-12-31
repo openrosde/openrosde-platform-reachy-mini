@@ -22,6 +22,9 @@ bash ./RUN-TMUX-SESSION.bash "${USER}" default-mujoco
 
 ## Real Robot
 
+> [!CAUTION]
+> The driver on the robot turns the motors on and moves the robot as soon as it starts, so clear the space around the robot and stay beside it.
+
 The driver of a Reachy Mini Wireless runs on the robot itself, where the bringup script of the platform starts it, so this package only shows the robot in RViz:
 
 ```shell

@@ -22,6 +22,7 @@ RUN echo "deb [signed-by=/etc/apt/keyrings/socialminds.asc] https://socialminds.
     > /etc/apt/preferences.d/socialminds
 
 # Gather the driver of the robot, its model, its recorded motions, and the plugin that decodes the images of its camera.
+# The repository keeps only the newest version of its packages, so a pinned version would stop the build at its next release, and the checks of this platform passed with the version 1.13.0.
 RUN apt-get update && apt-get install -y --no-install-recommends \
   python3-venv \
   ros-lyrical-ffmpeg-image-transport \
